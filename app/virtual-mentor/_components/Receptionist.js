@@ -36,12 +36,14 @@ function Composer({ onSend, disabled, placeholder = 'Type a message', type = 'te
   )
 }
 
-function LiveSage() {
+function LiveSage({ onFail }) {
   const { messages, sendMessage, status, error } = useChat({
     transport: new DefaultChatTransport({ api: '/api/vm/receptionist' }),
   })
   const busy = status === 'submitted' || status === 'streaming'
   const submitted = messages.some((m) => m.parts.some((p) => p.type === 'tool-submitLead' && p.state === 'output-available'))
+  // If the model is unreachable, drop to the guided intake so a lead is never lost.
+  useEffect(() => { if (error) onFail?.() }, [error, onFail])
   return (
     <ChatShell busy={busy && status === 'submitted'} done={submitted}
       footer={<Composer onSend={(text) => sendMessage({ text })} disabled={busy} />}>
@@ -165,7 +167,7 @@ export default function Receptionist() {
           </ol>
         </div>
         <div className="vm-reveal" style={{ transitionDelay: '120ms' }}>
-          {live === null ? <div className="h-[620px] animate-pulse rounded-3xl bg-white" /> : live ? <LiveSage /> : <GuidedSage />}
+          {live === null ? <div className="h-[620px] animate-pulse rounded-3xl bg-white" /> : live ? <LiveSage onFail={() => setLive(false)} /> : <GuidedSage />}
         </div>
       </div>
     </section>
