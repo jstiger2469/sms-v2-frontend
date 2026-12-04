@@ -6,13 +6,14 @@ import Triggers from './_components/Triggers'
 import Film from './_components/Film'
 import Demo from './_components/Demo'
 import Receptionist from './_components/Receptionist'
-import { useRevealAll } from './_components/hooks'
+import { useParallax, useRevealAll } from './_components/hooks'
 
 export default function VirtualMentorPage() {
   useRevealAll()
+  useParallax()
   return (
     <main>
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[#f7f8fa]/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[#e9edf3]/80 backdrop-blur-md">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
           <a href="#top" className="vm-display text-xl text-[var(--ink)]">GoMentor</a>
           <div className="flex items-center gap-1 text-sm sm:gap-2">

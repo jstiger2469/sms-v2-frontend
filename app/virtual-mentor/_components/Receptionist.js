@@ -30,7 +30,7 @@ function Composer({ onSend, disabled, placeholder = 'Type a message', type = 'te
     <form onSubmit={(e) => { e.preventDefault(); if (v.trim()) { onSend(v.trim()); setV('') } }} className="flex items-center gap-2 border-t border-[var(--line)] p-3">
       <label htmlFor="sage-input" className="sr-only">Message Sage</label>
       <input id="sage-input" type={type} value={v} onChange={(e) => setV(e.target.value)} maxLength={600} placeholder={placeholder} disabled={disabled}
-        className="min-w-0 flex-1 rounded-full border border-[var(--line)] bg-white px-4 py-3 text-[15px] text-[var(--ink)] placeholder-[#9a9ca3] focus:border-[var(--sage)] focus:outline-none disabled:opacity-60" />
+        className="vm-neu-inset min-w-0 flex-1 rounded-full border border-transparent px-4 py-3 text-[15px] text-[var(--ink)] placeholder-[#9a9ca3] focus:border-[var(--sage)] focus:outline-none disabled:opacity-60" />
       <button disabled={disabled || !v.trim()} className="rounded-full bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-white disabled:opacity-40">Send</button>
     </form>
   )
@@ -103,7 +103,7 @@ function GuidedSage() {
           {step.options && state === 'asking' && !typing && (
             <div className="flex flex-wrap gap-2 px-3 pt-3">
               {step.options.map((o) => (
-                <button key={o} onClick={() => answer(o)} className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-sm text-[var(--ink-2)] transition hover:border-[var(--sage)] hover:text-[var(--sage)]">{o}</button>
+                <button key={o} onClick={() => answer(o)} className="vm-neu-sm rounded-full px-3 py-1.5 text-sm text-[var(--ink-2)] transition hover:border-[var(--sage)] hover:text-[var(--sage)]">{o}</button>
               ))}
             </div>
           )}
@@ -120,7 +120,7 @@ function ChatShell({ children, footer, busy, done, progress }) {
   const ref = useRef(null)
   useEffect(() => { if (ref.current) ref.current.scrollTop = ref.current.scrollHeight })
   return (
-    <div className="flex h-[620px] flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-white shadow-[0_30px_60px_-30px_rgba(21,23,27,.25)]">
+    <div className="vm-neu flex h-[620px] flex-col overflow-hidden">
       <div className="flex items-center gap-3 border-b border-[var(--line)] px-5 py-4">
         <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sage)] font-semibold text-white">
           S<span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#4cc38a]" />
@@ -160,14 +160,14 @@ export default function Receptionist() {
           <ol className="mt-8 space-y-3 text-[var(--ink-2)]">
             {['A few questions about your students and how you mentor today', 'A person on our team reviews it and texts or emails you', 'A pilot shaped around your triggers, staff and students'].map((s, n) => (
               <li key={s} className="flex gap-4">
-                <span className="vm-mono flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-white text-sm">{n + 1}</span>
+                <span className="vm-mono flex h-8 w-8 shrink-0 items-center justify-center vm-neu-sm rounded-full text-sm">{n + 1}</span>
                 <span className="pt-1">{s}</span>
               </li>
             ))}
           </ol>
         </div>
         <div className="vm-reveal" style={{ transitionDelay: '120ms' }}>
-          {live === null ? <div className="h-[620px] animate-pulse rounded-3xl bg-white" /> : live ? <LiveSage onFail={() => setLive(false)} /> : <GuidedSage />}
+          {live === null ? <div className="vm-neu h-[620px] animate-pulse" /> : live ? <LiveSage onFail={() => setLive(false)} /> : <GuidedSage />}
         </div>
       </div>
     </section>

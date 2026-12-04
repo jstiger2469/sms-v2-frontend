@@ -25,8 +25,8 @@ export default function Triggers() {
           </div>
         ))}
       </div>
-      <div className="vm-reveal mt-16 grid gap-px overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
-        <div className="bg-white p-8">
+      <div className="vm-reveal vm-neu mt-16 grid overflow-hidden md:grid-cols-2">
+        <div className="p-8">
           <div className="text-sm font-semibold text-[var(--sage)]">The virtual mentor</div>
           <ul className="mt-4 space-y-2.5 text-[var(--ink-2)]">
             <li>Answers instantly, day or night, in English or Spanish</li>

@@ -93,14 +93,14 @@ export default function Demo() {
             </Phone>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {SUGGESTIONS.map((s) => (
-                <button key={s} onClick={() => send(s)} disabled={busy} className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-xs text-[var(--ink-2)] transition hover:border-[var(--ink)] disabled:opacity-50">
+                <button key={s} onClick={() => send(s)} disabled={busy} className="vm-neu-sm rounded-full px-3 py-1.5 text-xs text-[var(--ink-2)] transition hover:border-[var(--ink)] disabled:opacity-50">
                   {s}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="vm-reveal rounded-3xl border border-[var(--line)] bg-white p-6 md:p-8" style={{ transitionDelay: '120ms' }}>
+          <div className="vm-reveal vm-neu p-6 md:p-8" style={{ transitionDelay: '120ms' }}>
             <div className="flex items-center justify-between">
               <div className="text-sm font-semibold text-[var(--ink)]">Operator view</div>
               {mode && <span className="text-xs text-[var(--muted)]">{mode === 'live' ? 'Live AI' : 'Keyword rules (AI off)'}</span>}
@@ -108,7 +108,7 @@ export default function Demo() {
             <div className="mt-5"><HealthMeter score={score} /></div>
 
             {latest ? (
-              <div key={log.length} className="mt-6 rounded-2xl bg-[var(--paper)] p-5" style={{ animation: 'vm-pop .4s both' }}>
+              <div key={log.length} className="vm-neu-inset mt-6 rounded-2xl p-5" style={{ animation: 'vm-pop .4s both' }}>
                 <div className="flex flex-wrap gap-2">
                   <Chip kind={sentimentKind(latest.sentiment)}>Sentiment {latest.score > 0 ? '+' : ''}{Number(latest.score).toFixed(2)}</Chip>
                   <Chip>Topic: {latest.topic}</Chip>

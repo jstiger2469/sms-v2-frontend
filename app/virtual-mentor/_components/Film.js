@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useScrollProgress } from './hooks'
 
@@ -79,6 +79,10 @@ export default function Film() {
   const pos = Math.min(n - 0.001, p * n)
   const active = Math.floor(pos)
   const within = pos - active
+  const [still, setStill] = useState(true)
+  useEffect(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches), [])
+  // Foreground layers travel further than the picture, so the caption and card sit in front of it.
+  const lift = (k) => (still ? undefined : { transform: `translate3d(0, ${(0.5 - within) * k}px, 0)` })
 
   return (
     <section ref={ref} aria-label="One evening with GoMentor" className="relative bg-[var(--night)] text-white" style={{ height: `${n * 85 + 40}vh` }}>
@@ -87,7 +91,7 @@ export default function Film() {
           const on = i === active
           return (
             <div key={s.img} aria-hidden={!on} className={`absolute inset-0 transition-opacity duration-700 ${on ? 'opacity-100' : 'opacity-0'}`}>
-              <div className="h-full w-full will-change-transform" style={{ transform: `scale(${1.04 + (on ? within : 0) * 0.06})` }}>
+              <div className="h-full w-full will-change-transform" style={{ transform: still ? 'scale(1.04)' : `scale(${1.1 + (on ? within : 0) * 0.05}) translate3d(0, ${((on ? within : 0.5) - 0.5) * -4}%, 0)` }}>
                 {s.video ? <Clip s={s} on={on} /> : <Image src={s.img} alt={s.alt} fill sizes="100vw" className={`object-cover ${s.pos}`} />}
               </div>
             </div>
@@ -99,7 +103,7 @@ export default function Film() {
           <p className="text-sm text-white/70">One evening, start to finish</p>
 
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="relative min-h-[150px] flex-1 md:min-h-[190px]">
+            <div className="relative min-h-[150px] flex-1 md:min-h-[190px]" style={lift(36)}>
               {SCENES.map((s, i) => (
                 <div key={i} aria-hidden={i !== active} className={`absolute inset-x-0 bottom-0 transition-all duration-700 ${i === active ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
                   <span className={`vm-mono inline-block rounded-full px-2.5 py-1 text-xs ${s.paged ? 'bg-[var(--coral)]' : 'bg-white/15 backdrop-blur-md'}`}>{s.time}</span>
@@ -107,7 +111,7 @@ export default function Film() {
                 </div>
               ))}
             </div>
-            <div className="relative h-[150px] w-full md:w-[320px]">
+            <div className="relative h-[150px] w-full md:w-[320px]" style={lift(90)}>
               {SCENES.map((s, i) => (
                 <div key={i} aria-hidden={i !== active} className="absolute left-0 top-0 md:bottom-0 md:left-auto md:right-0 md:top-auto"><Overlay o={s.overlay} on={i === active} /></div>
               ))}
