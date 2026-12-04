@@ -3,6 +3,7 @@
 import Hero from './_components/Hero'
 import ScrollStory from './_components/ScrollStory'
 import Triggers from './_components/Triggers'
+import Handoff from './_components/Handoff'
 import Demo from './_components/Demo'
 import Receptionist from './_components/Receptionist'
 import { useRevealAll } from './_components/hooks'
@@ -11,7 +12,7 @@ export default function VirtualMentorPage() {
   useRevealAll()
   return (
     <main>
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[#f6f3ee]/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[#f7f8fa]/80 backdrop-blur-md">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
           <a href="#top" className="vm-display text-xl text-[var(--ink)]">GoMentor</a>
           <div className="flex items-center gap-1 text-sm sm:gap-2">
@@ -24,6 +25,7 @@ export default function VirtualMentorPage() {
       <div id="top" />
       <Hero />
       <ScrollStory />
+      <Handoff />
       <Triggers />
       <Demo />
       <Receptionist />

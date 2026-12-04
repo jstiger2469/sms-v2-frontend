@@ -1,8 +1,9 @@
-import { Fraunces, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google'
 import './vm.css'
 
-const display = Fraunces({ subsets: ['latin'], variable: '--font-display', axes: ['opsz', 'SOFT'] })
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' })
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans' })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
 
 export const metadata = {
   title: 'GoMentor: a virtual mentor with a human in the loop',
@@ -11,5 +12,5 @@ export const metadata = {
 }
 
 export default function VirtualMentorLayout({ children }) {
-  return <div className={`vm-root ${display.variable} ${sans.variable}`}>{children}</div>
+  return <div className={`vm-root ${display.variable} ${sans.variable} ${mono.variable}`}>{children}</div>
 }

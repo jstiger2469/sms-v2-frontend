@@ -61,8 +61,7 @@ export default function Demo() {
     <section id="demo" className="border-y border-[var(--line)] bg-[var(--paper-2)]">
       <div className="mx-auto max-w-6xl px-5 py-24 md:py-32">
         <div className="vm-reveal max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[.18em] text-[var(--muted)]">Try it as a student</p>
-          <h2 className="vm-display mt-4 text-4xl leading-tight md:text-5xl">Text it. Watch what your staff would see.</h2>
+          <h2 className="vm-display text-4xl leading-tight md:text-5xl">Text it as a student. See what your staff would see.</h2>
           <p className="mt-4 text-[var(--ink-2)]">Left is the student&apos;s phone. Right is the operator view: how each message is read, scored and routed. Nothing here reaches a real person.</p>
         </div>
 
@@ -103,8 +102,8 @@ export default function Demo() {
 
           <div className="vm-reveal rounded-3xl border border-[var(--line)] bg-white p-6 md:p-8" style={{ transitionDelay: '120ms' }}>
             <div className="flex items-center justify-between">
-              <div className="text-xs font-semibold uppercase tracking-[.14em] text-[var(--muted)]">Operator view</div>
-              {mode && <span className="text-xs text-[var(--muted)]">{mode === 'live' ? 'Live AI' : 'Demo rules (AI preview)'}</span>}
+              <div className="text-sm font-semibold text-[var(--ink)]">Operator view</div>
+              {mode && <span className="text-xs text-[var(--muted)]">{mode === 'live' ? 'Live AI' : 'Keyword rules (AI off)'}</span>}
             </div>
             <div className="mt-5"><HealthMeter score={score} /></div>
 

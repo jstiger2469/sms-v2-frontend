@@ -33,8 +33,8 @@ export function HealthMeter({ score, label = 'Match health' }) {
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <span className="text-xs font-medium uppercase tracking-[.12em] text-[var(--muted)]">{label}</span>
-        <span className="vm-display text-3xl tabular-nums" style={{ color: tone(v) }}>{Math.round(v)}</span>
+        <span className="vm-mono text-xs text-[var(--muted)]">{label.toLowerCase()}</span>
+        <span className="vm-mono text-3xl font-medium tabular-nums" style={{ color: tone(v) }}>{Math.round(v)}</span>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--paper-2)]">
         <div className="h-full rounded-full transition-[background-color] duration-500" style={{ width: `${v}%`, background: tone(v) }} />

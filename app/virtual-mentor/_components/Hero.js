@@ -21,16 +21,17 @@ export default function Hero() {
   const typing = n < SCRIPT.length && SCRIPT[n]?.from === 'out' && n > 0
 
   return (
-    <section className="vm-grain relative">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 md:grid-cols-[1.15fr_1fr] md:pb-28 md:pt-24">
+    <section className="relative">
+      <div aria-hidden className="vm-glow" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 md:grid-cols-[1.15fr_1fr] md:pb-28 md:pt-24">
         <div className="vm-reveal">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 text-xs font-medium text-[var(--ink-2)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage)]" /> Virtual mentor · human in the loop
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 text-xs font-medium text-[var(--ink-2)] backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage)]" /> SMS mentoring for schools and nonprofits
           </p>
           <h1 className="vm-display text-[44px] leading-[1.02] text-[var(--ink)] sm:text-6xl md:text-7xl">
             A mentor in every pocket.
             <br />
-            <span className="italic text-[var(--sage)]">A person when it matters.</span>
+            <span className="text-[var(--sage)]">A person when it matters.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--ink-2)]">
             Students text like they already do. GoMentor&apos;s virtual mentor answers every message, reads how they&apos;re really
@@ -44,14 +45,6 @@ export default function Hero() {
               Talk to Sage about your program
             </a>
           </div>
-          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-[var(--line)] pt-6 text-sm">
-            {[['SMS', 'no app to install'], ['EN · ES', 'bilingual opt-in'], ['24/7', 'first response']].map(([k, v]) => (
-              <div key={k}>
-                <dt className="vm-display text-2xl text-[var(--ink)]">{k}</dt>
-                <dd className="mt-1 text-[var(--muted)]">{v}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
         <div className="vm-reveal" style={{ transitionDelay: '150ms' }}>
           <Phone title="Your mentoring program">

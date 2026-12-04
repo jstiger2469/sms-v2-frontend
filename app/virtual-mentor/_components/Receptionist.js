@@ -150,16 +150,15 @@ export default function Receptionist() {
     <section id="talk" className="mx-auto max-w-6xl px-5 py-24 md:py-32">
       <div className="grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,520px)]">
         <div className="vm-reveal lg:sticky lg:top-24">
-          <p className="text-xs font-medium uppercase tracking-[.18em] text-[var(--muted)]">Bring it to your program</p>
-          <h2 className="vm-display mt-4 text-4xl leading-tight md:text-5xl">Meet Sage. This is how your students would feel.</h2>
+          <h2 className="vm-display text-4xl leading-tight md:text-5xl">Tell Sage about your program.</h2>
           <p className="mt-5 text-lg leading-relaxed text-[var(--ink-2)]">
-            Sage is our AI receptionist, built the same way as the virtual mentor: quick, warm, and it knows when to hand off to a
-            person. Tell Sage about your program and a real member of our team follows up within one business day.
+            Sage is our AI receptionist and works the way the virtual mentor does. It answers right away and hands you to a
+            person on our team, who follows up within one business day.
           </p>
           <ol className="mt-8 space-y-3 text-[var(--ink-2)]">
             {['A few questions about your students and how you mentor today', 'A person on our team reviews it and texts or emails you', 'A pilot shaped around your triggers, staff and students'].map((s, n) => (
               <li key={s} className="flex gap-4">
-                <span className="vm-display flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-white text-sm">{n + 1}</span>
+                <span className="vm-mono flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-white text-sm">{n + 1}</span>
                 <span className="pt-1">{s}</span>
               </li>
             ))}

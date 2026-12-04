@@ -16,8 +16,8 @@ const STEPS = [
   },
   {
     k: '03',
-    title: 'Health is tracked, not guessed.',
-    body: 'Each match carries a 0 to 100 health score. Silence after three days lets it decay. Negative messages drop it. Good weeks rebuild it.',
+    title: 'Every match has a health score.',
+    body: 'It runs from 0 to 100. Silence after three days lets it decay. Negative messages drop it. Good weeks rebuild it.',
   },
   {
     k: '04',
@@ -27,7 +27,7 @@ const STEPS = [
   {
     k: '05',
     title: 'A real person gets paged.',
-    body: 'The mentor, a coordinator, or your crisis protocol is notified with context, while the student hears back right away. AI keeps watch, people take care.',
+    body: 'The mentor, a coordinator, or your crisis protocol is notified with context, and the student hears back right away.',
   },
 ]
 
@@ -42,14 +42,14 @@ export default function ScrollStory() {
         <div className="mx-auto grid w-full max-w-6xl gap-6 px-5 py-6 md:gap-10 md:py-16 md:grid-cols-[1fr_1.05fr] md:gap-16">
           {/* Narrative */}
           <div className="flex flex-col justify-center">
-            <p className="mb-4 text-xs font-medium uppercase md:mb-6 tracking-[.18em] text-white/50">How the virtual mentor works</p>
+            <p className="mb-4 text-sm text-white/50 md:mb-6">How the virtual mentor works</p>
             <ol className="space-y-5">
               {STEPS.map((s, i) => {
                 const on = i === step
                 return (
                   <li key={s.k} className={`transition-all duration-500 ${on ? 'opacity-100' : `hidden md:list-item ${i < step ? 'opacity-35' : 'opacity-20'}`}`}>
                     <div className="flex items-baseline gap-4">
-                      <span className="vm-display text-sm tabular-nums text-white/50">{s.k}</span>
+                      <span className="vm-mono text-xs tabular-nums text-white/50">{s.k}</span>
                       <div>
                         <h3 className={`vm-display transition-all duration-500 ${on ? 'text-3xl md:text-4xl' : 'text-xl'}`}>{s.title}</h3>
                         <p className={`overflow-hidden text-[15px] leading-relaxed text-white/70 transition-all duration-500 ${on ? 'mt-3 max-h-40' : 'max-h-0'}`}>{s.body}</p>
@@ -60,7 +60,7 @@ export default function ScrollStory() {
               })}
             </ol>
             <div className="mt-5 h-1 w-full max-w-sm md:mt-8 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full rounded-full bg-[#7fc4a0]" style={{ width: `${p * 100}%` }} />
+              <div className="h-full rounded-full bg-[#8fa2ff]" style={{ width: `${p * 100}%` }} />
             </div>
           </div>
 
@@ -69,7 +69,7 @@ export default function ScrollStory() {
             <div className="rounded-3xl border border-white/10 bg-white p-5 text-[var(--ink)] shadow-2xl md:p-7">
               <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
                 <div>
-                  <div className="text-xs uppercase tracking-[.14em] text-[var(--muted)]">Match</div>
+                  <div className="vm-mono text-xs text-[var(--muted)]">match</div>
                   <div className="font-semibold">Jordan (student) · Ms. Rivera (mentor)</div>
                 </div>
                 <Chip kind={step >= 4 ? 'coral' : step >= 3 ? 'amber' : 'sage'}>
@@ -78,7 +78,7 @@ export default function ScrollStory() {
               </div>
 
               <div className="mt-5 rounded-2xl bg-[var(--paper)] p-4">
-                <div className="text-xs text-[var(--muted)]">Incoming SMS · 9:42 PM</div>
+                <div className="vm-mono text-xs text-[var(--muted)]">incoming sms · 9:42 PM</div>
                 <p className="mt-1.5 text-[17px] leading-snug">&ldquo;idk if i can keep doing this, i&apos;m so behind and nobody gets it&rdquo;</p>
                 <div className={`mt-3 flex flex-wrap gap-2 transition-all duration-500 ${step >= 1 ? 'opacity-100' : 'translate-y-2 opacity-0'}`}>
                   <Chip kind="amber">Sentiment −0.62</Chip>
@@ -93,7 +93,7 @@ export default function ScrollStory() {
               </div>
 
               <div className={`mt-5 rounded-2xl border p-4 transition-all duration-500 ${step >= 3 ? 'border-[var(--amber)] bg-[var(--amber-2)]' : 'border-dashed border-[var(--line)] opacity-50'}`}>
-                <div className="text-xs font-semibold uppercase tracking-[.12em] text-[#8a5a12]">Trigger</div>
+                <div className="vm-mono text-xs text-[#8a5a12]">trigger</div>
                 <div className="mt-1 text-sm">Health under 45 <b>and</b> negative sentiment → notify mentor, copy coordinator</div>
               </div>
 

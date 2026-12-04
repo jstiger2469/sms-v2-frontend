@@ -1,19 +1,19 @@
 /* Scoped to /virtual-mentor. Every surface sets its own colors so OS dark mode
    (globals.css flips body text to white) can't leak in. */
 .vm-root {
-  --paper: #f6f3ee;
-  --paper-2: #efe9e0;
-  --ink: #15171b;
-  --ink-2: #3d4149;
-  --muted: #6b6f78;
-  --line: #ddd6cb;
-  --sage: #2f6b4f;
-  --sage-2: #e3eee7;
-  --amber: #c9851f;
-  --amber-2: #fbefd9;
-  --coral: #c8553d;
-  --coral-2: #f8e1da;
-  --night: #101215;
+  --paper: #f7f8fa;
+  --paper-2: #eef0f4;
+  --ink: #0b0d12;
+  --ink-2: #3a404c;
+  --muted: #5d6676;
+  --line: #e1e4ea;
+  --sage: #2747f5;   /* accent: message blue (name kept from v1) */
+  --sage-2: #e6eafe;
+  --amber: #b86e0c;
+  --amber-2: #fdf1dc;
+  --coral: #d9482b;
+  --coral-2: #fde6df;
+  --night: #0a0c12;
   color-scheme: light;
   background: var(--paper);
   color: var(--ink);
@@ -22,7 +22,8 @@
   overflow-x: clip;
 }
 .vm-root ::selection { background: var(--sage); color: #fff; }
-.vm-display { font-family: var(--font-display), Georgia, serif; font-variation-settings: 'SOFT' 50; letter-spacing: -0.02em; }
+.vm-display { font-family: var(--font-display), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; }
+.vm-mono { font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: 0; }
 
 /* Reveal on scroll */
 .vm-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -39,9 +40,12 @@
 @keyframes vm-dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
 
 .vm-pulse-ring { animation: vm-ring 1.8s cubic-bezier(.2,.7,.2,1) infinite; }
-@keyframes vm-ring { 0% { box-shadow: 0 0 0 0 rgba(200,85,61,.45); } 100% { box-shadow: 0 0 0 18px rgba(200,85,61,0); } }
+@keyframes vm-ring { 0% { box-shadow: 0 0 0 0 rgba(217,72,43,.45); } 100% { box-shadow: 0 0 0 18px rgba(217,72,43,0); } }
 
-.vm-grain { background-image: radial-gradient(rgba(21,23,27,.06) 1px, transparent 1px); background-size: 18px 18px; }
+.vm-glow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.vm-glow::before { content: ''; position: absolute; top: -18rem; left: 50%; width: 62rem; height: 36rem; transform: translateX(-50%); border-radius: 50%; background: rgba(39,71,245,.16); filter: blur(120px); }
+.vm-card { border: 1px solid var(--line); background: #fff; border-radius: 20px; transition: border-color .2s; }
+.vm-card:hover { border-color: rgba(39,71,245,.4); }
 
 @media (prefers-reduced-motion: reduce) {
   .vm-reveal { opacity: 1; transform: none; transition: none; }
