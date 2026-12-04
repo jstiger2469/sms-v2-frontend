@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { generateObject } from 'ai'
 import { z } from 'zod'
+import { pickModel } from '@/lib/vm/model'
 import { LIVE_AI, DEMO_MODEL, MAX_CHARS, MAX_MESSAGES } from '@/lib/vm/config'
 
 export const maxDuration = 30
@@ -51,7 +52,7 @@ export async function POST(req) {
 
   try {
     const { object } = await generateObject({
-      model: DEMO_MODEL,
+      model: await pickModel(DEMO_MODEL),
       schema: resultSchema,
       instructions: SYSTEM,
       prompt: history.map((m) => `${m.from === 'student' ? 'Student' : 'Mentor'}: ${String(m.text).slice(0, MAX_CHARS)}`).join('\n'),

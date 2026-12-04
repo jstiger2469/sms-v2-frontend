@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { convertToModelMessages, createUIMessageStreamResponse, isStepCount, streamText, toUIMessageStream } from 'ai'
 import { LIVE_AI, RECEPTIONIST_MODEL, MAX_CHARS, MAX_MESSAGES } from '@/lib/vm/config'
+import { pickModel } from '@/lib/vm/model'
 import { deliverLead, leadSchema } from '@/lib/vm/leads'
 
 export const maxDuration = 60
@@ -24,8 +25,9 @@ Once you have at least org name, contact name and a valid email, confirm the det
 Plain text only, no markdown.`
 
 // Lets the page pick live chat or the guided (scripted) intake.
-export function GET() {
-  return NextResponse.json({ live: LIVE_AI })
+export async function GET() {
+  const model = LIVE_AI ? await pickModel(RECEPTIONIST_MODEL) : null
+  return NextResponse.json({ live: !!model, model })
 }
 
 export async function POST(req) {
@@ -36,8 +38,10 @@ export async function POST(req) {
   const tooLong = trimmed.some((m) => (m.parts || []).some((p) => p.type === 'text' && p.text.length > MAX_CHARS))
   if (!trimmed.length || tooLong) return NextResponse.json({ error: 'Message too long.' }, { status: 400 })
 
+  const model = await pickModel(RECEPTIONIST_MODEL)
+  if (!model) return NextResponse.json({ fallback: true }, { status: 503 })
   const result = streamText({
-    model: RECEPTIONIST_MODEL,
+    model,
     instructions: INSTRUCTIONS,
     messages: await convertToModelMessages(trimmed),
     tools: {
