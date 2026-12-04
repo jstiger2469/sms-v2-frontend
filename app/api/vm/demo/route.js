@@ -57,7 +57,10 @@ export async function POST(req) {
       instructions: SYSTEM,
       prompt: history.map((m) => `${m.from === 'student' ? 'Student' : 'Mentor'}: ${String(m.text).slice(0, MAX_CHARS)}`).join('\n'),
     })
-    return NextResponse.json({ ...object, mode: 'live' })
+    // Smaller models sometimes return the magnitude only; keep the sign in step with the label.
+    const mag = Math.abs(object.score)
+    const score = object.sentiment === 'negative' ? -mag : object.sentiment === 'positive' ? mag : object.score
+    return NextResponse.json({ ...object, score, mode: 'live' })
   } catch (err) {
     console.error('[vm-demo] AI failed, using heuristic', err)
     return NextResponse.json({ ...heuristic(last.text), mode: 'scripted' })
