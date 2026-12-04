@@ -3,7 +3,7 @@
 import Hero from './_components/Hero'
 import ScrollStory from './_components/ScrollStory'
 import Triggers from './_components/Triggers'
-import Handoff from './_components/Handoff'
+import Film from './_components/Film'
 import Demo from './_components/Demo'
 import Receptionist from './_components/Receptionist'
 import { useRevealAll } from './_components/hooks'
@@ -24,8 +24,8 @@ export default function VirtualMentorPage() {
       </header>
       <div id="top" />
       <Hero />
+      <Film />
       <ScrollStory />
-      <Handoff />
       <Triggers />
       <Demo />
       <Receptionist />

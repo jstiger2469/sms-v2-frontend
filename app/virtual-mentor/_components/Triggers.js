@@ -8,7 +8,7 @@ const tone = { coral: 'var(--coral)', amber: 'var(--amber)', sage: 'var(--sage)'
 
 export default function Triggers() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-24 md:pb-32">
+    <section className="mx-auto max-w-6xl px-5 py-24 md:py-32">
       <div className="vm-reveal max-w-2xl">
         <h2 className="vm-display text-4xl leading-tight md:text-5xl">Your staff shouldn&apos;t have to read every text to catch the one that matters.</h2>
       </div>
