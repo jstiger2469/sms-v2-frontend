@@ -1,0 +1,49 @@
+/* Scoped to /virtual-mentor. Every surface sets its own colors so OS dark mode
+   (globals.css flips body text to white) can't leak in. */
+.vm-root {
+  --paper: #f6f3ee;
+  --paper-2: #efe9e0;
+  --ink: #15171b;
+  --ink-2: #3d4149;
+  --muted: #6b6f78;
+  --line: #ddd6cb;
+  --sage: #2f6b4f;
+  --sage-2: #e3eee7;
+  --amber: #c9851f;
+  --amber-2: #fbefd9;
+  --coral: #c8553d;
+  --coral-2: #f8e1da;
+  --night: #101215;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.vm-root ::selection { background: var(--sage); color: #fff; }
+.vm-display { font-family: var(--font-display), Georgia, serif; font-variation-settings: 'SOFT' 50; letter-spacing: -0.02em; }
+
+/* Reveal on scroll */
+.vm-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.vm-reveal.is-in { opacity: 1; transform: none; }
+
+/* Chat bubbles */
+.vm-bubble { max-width: 82%; padding: 9px 13px; border-radius: 18px; font-size: 15px; line-height: 1.35; animation: vm-pop .35s cubic-bezier(.2,.8,.2,1) both; }
+.vm-bubble.in { background: #e9e9eb; color: #111; border-bottom-left-radius: 6px; align-self: flex-start; }
+.vm-bubble.out { background: var(--sage); color: #fff; border-bottom-right-radius: 6px; align-self: flex-end; }
+@keyframes vm-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.vm-typing span { display: inline-block; width: 6px; height: 6px; margin: 0 1.5px; border-radius: 50%; background: #8a8d93; animation: vm-dot 1.2s infinite; }
+.vm-typing span:nth-child(2) { animation-delay: .15s; } .vm-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes vm-dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+.vm-pulse-ring { animation: vm-ring 1.8s cubic-bezier(.2,.7,.2,1) infinite; }
+@keyframes vm-ring { 0% { box-shadow: 0 0 0 0 rgba(200,85,61,.45); } 100% { box-shadow: 0 0 0 18px rgba(200,85,61,0); } }
+
+.vm-grain { background-image: radial-gradient(rgba(21,23,27,.06) 1px, transparent 1px); background-size: 18px 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-reveal { opacity: 1; transform: none; transition: none; }
+  .vm-bubble, .vm-typing span, .vm-pulse-ring { animation: none; }
+}
